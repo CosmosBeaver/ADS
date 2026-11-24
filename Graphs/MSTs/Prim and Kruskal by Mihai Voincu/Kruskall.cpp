@@ -1,37 +1,46 @@
 #include "Kruskall.h"
-#include "Graph.h"  //--core--
+#include "graph.h" //--core--
 
-void kruskal(int &n, int &m, int L[20], graph *G){
-//--------------------------------------Preparation----------------------------------
-	int i = 1, j, k = 0, ct = 0;
+void kruskal(int &n, int &m, int L[N], graph *G)
+{
+	int i, j, k = 0, ct = 0; 
 	int x, y;
+	// k = edges in MST 
+	// i = iterator pt parcurgerea muchiilor sortate	
+	// ct = running sum -> outputl ( costul MST-ului ) 
+	// L[x] = y  Nodul x e in grupa y
 
 	n = G->noOfVertices;
-	
-	for(i = 0; i < m; i++)
+	m = G->noOfEdges;
 
-		for(j = i + 1; j < m; j++)
+	//sortarea muchiilor
+	for (i = 0; i < m; i++)
 
-			if(G->pEdge[i].weight > G->pEdge[j].weight){
+		for (j = i + 1; j < m; j++)
+
+			if (G->pEdge[i].weight > G->pEdge[j].weight)
+			{
 
 				edge aux;
 
 				aux = G->pEdge[i];
 				G->pEdge[i] = G->pEdge[j];
 				G->pEdge[j] = aux;
-
 			}
-//--------------------------------------END----------------------------------------
-//-------------------------------------Kruskall------------------------------------
-	for(int i = 0 ; i < n ; i++)
+	//-------------------------------------Kruskall------------------------------------
+	for (int v = 0; v <= n; v++) // Initial fiecare nod e o componenta proprie
 
-		L[i] = i;
+		L[v] = v;
 
-	printf("\n MST has the followind edges: \n");
+	i = 0;
 
-	while(k < n-1){
+	printf("\n MST has the following edges: \n");
 
-		if(L[G->pEdge[i].source] != L[G->pEdge[i].destination]){
+	while (k < n - 1 && i < m) // n-1 ar fi maximul de muchii posibil sau ramanem fara muchii
+	{ //
+
+		if (L[G->pEdge[i].source] != L[G->pEdge[i].destination]) 
+		{ // Daca sursa si destinatie sunt in componenete diferite
 
 			k++;
 
@@ -39,21 +48,24 @@ void kruskal(int &n, int &m, int L[20], graph *G){
 
 			printf("[%d <-> %d]\n", G->pEdge[i].source, G->pEdge[i].destination);
 
-			x = L[G->pEdge[i].destination];					//unite the MSTs through edge [x,y]
+			x = L[G->pEdge[i].destination]; // unite the MSTs through edge [x,y]
 			y = L[G->pEdge[i].source];
 
-			for(int j = 0; j < n; j++)
+			for (int comp = 0; comp <= n; comp++)
 
-				if(L[j] == x)
+				if (L[comp] == x)
 
-					L[j] = y;
-
+					L[comp] = y;
 		}
 
 		i++;
-
 	}
 
-	printf("\n Total cost = %d \n",ct);
-//--------------------------------------------------End------------------------------------------------
+	if (k < n - 1)
+	{
+		printf("\n Warning: Graph is disconnected! Only %d edges found for MST.\n", k);
+	}
+
+	printf("\n Total cost = %d \n", ct);
+	//--------------------------------------------------End------------------------------------------------
 }

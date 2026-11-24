@@ -1,10 +1,21 @@
-#ifndef _KRUSK_H_
-#define _KRUSK_H_
+#ifndef _KRUSKALL_H_
+#define _KRUSKALL_H_
 
 #include <stdio.h>
 #include <iostream>
-#include "Graph.h"		//--From Core--
+#include "graph.h"		//--From Core--
 
-void kruskal(int &n, int &m, int L[20], graph *G);
+/*
+Semnificatia variabilelor pentru algoritmul lui Kruskal:
+- n: numarul de varfuri
+- m: numarul de muchii
+- L: vectorul de componente conexe (Disjoint Sets); L[i] reprezinta identificatorul componentei din care face parte varful i
+- G: structura grafului cu lista de muchii (source, destination, weight)
+*/
+
+void kruskal(int &n, int &m, int L[N], graph *G);
 
 #endif
+
+
+
