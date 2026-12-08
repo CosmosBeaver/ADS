@@ -52,6 +52,7 @@ void buildNFA(char pattern[], int L_SubString, int prefix[])
 }
 
 
+/*
 void KMP_Matcher_DFA(char text[], char pattern[], int textLen, int patternLen)
 {
 	int i, j, offset;
@@ -97,3 +98,4 @@ void buildDFA(char pattern[], int patternLen, int dfa[256][Max_Dim])
 		X = dfa[pattern[j]][X];       // Update restart state
 	}
 }
+*/

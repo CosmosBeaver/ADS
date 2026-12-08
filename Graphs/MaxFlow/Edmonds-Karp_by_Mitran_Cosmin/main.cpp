@@ -1,41 +1,36 @@
 #include "edmonds_karp.h"
-#include <iostream>
 
-int main(int argc, char* argv[]) {
-    std::string filename = "example.txt";
-    if (argc > 1) {
-        filename = argv[1];
-    }
+int main()
+{
+	FILE* f = fopen("input.txt", "r");
+	if (f == NULL)
+	{
+		printf("Eroare la deschiderea fisierului input.txt!\n");
+		return 1;
+	}
 
-    std::cout << "=========================================================\n";
-    std::cout << "       ALGORITMUL EDMONDS-KARP - FLUX MAXIM              \n";
-    std::cout << "       Implementat in C++ (fara clase, folosind STL)     \n";
-    std::cout << "       Autor: Mitran Cosmin                              \n";
-    std::cout << "=========================================================\n";
+	int n = 0, m = 0, S = 0, T = 0;
+	if (fscanf(f, "%d %d %d %d", &n, &m, &S, &T) != 4)
+	{
+		fclose(f);
+		return 1;
+	}
 
-    int n, source, sink;
-    std::vector<std::vector<int>> capacity;
-    std::vector<std::vector<int>> adj;
-    std::vector<std::string> nodeNames;
+	int capacitate[MAX_NODES][MAX_NODES] = { 0 };
 
-    if (!loadGraph(filename, n, source, sink, capacity, adj, nodeNames)) {
-        std::cerr << "Eroare la incarcarea fisierului: " << filename << "\n";
-        return 1;
-    }
+	for (int i = 0; i < m; i++)
+	{
+		int u = 0, v = 0, cap = 0;
+		if (fscanf(f, "%d %d %d", &u, &v, &cap) == 3)
+		{
+			capacitate[u][v] += cap;
+		}
+	}
 
-    // 1. Afisare retea initiala
-    printGraph(n, source, sink, capacity, nodeNames);
+	fclose(f);
 
-    // 2. Rulare Edmonds-Karp
-    std::vector<std::vector<int>> flow;
-    std::vector<std::vector<int>> residual;
-    int maxFlow = edmondsKarp(n, source, sink, capacity, adj, flow, residual, nodeNames);
+	int flux_maxim = Edmonds_Karp(capacitate, n, S, T);
+	printf("\nFlux maxim = %d\n", flux_maxim);
 
-    // 3. Afisare rezultat detaliat pe fiecare muchie (flux / capacitate)
-    printFlowResults(n, capacity, flow, maxFlow, nodeNames);
-
-    // 4. Calcul si afisare Taietura Minima (Min-Cut)
-    computeMinCut(n, source, capacity, residual, nodeNames);
-
-    return 0;
+	return 0;
 }

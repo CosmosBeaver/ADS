@@ -20,8 +20,10 @@ int main()
 	printf("NFA\n");
 	KMP_Matcher_NFA(text, pattern, textLen, patternLen);
 
+	/*
 	printf("\nDFA\n");
 	KMP_Matcher_DFA(text, pattern, textLen, patternLen);
+	*/
 
 	return 0;
 }
